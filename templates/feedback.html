@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+<div class="col-md-6">
+
+<div class="card p-4">
+
+<h4 class="mb-3">Send Feedback</h4>
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="mb-3">
+<label class="form-label">Your Feedback</label>
+
+<textarea name="message"
+class="form-control"
+rows="5"
+placeholder="Write your opinion about FinSight..."
+required></textarea>
+
+</div>
+
+<button class="btn btn-primary w-100">
+Submit Feedback
+</button>
+
+</form>
+
+</div>
+
+</div>
+</div>
+
+{% endblock %}

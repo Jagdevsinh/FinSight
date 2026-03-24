@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FinSight</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Premium Styling -->
+    <style>
+        /* Chart Card */
+.expense-chart-card{
+    border-radius:20px;
+    padding:30px;
+    position:relative;
+    overflow:hidden;
+
+    background: linear-gradient(
+        135deg,
+        rgba(225,120,136,0.15),
+        rgba(174,59,139,0.15),
+        rgba(28,87,137,0.15),
+        rgba(52,21,20,0.15)
+    );
+
+    backdrop-filter: blur(6px);
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,0.08),
+        inset 0 1px 0 rgba(255,255,255,0.4);
+}
+
+/* Chart Title */
+.chart-title{
+    text-align:center;
+    font-weight:600;
+    color:#1e293b;
+    margin-bottom:25px;
+    letter-spacing:0.5px;
+}
+
+/* Chart container */
+.chart-wrapper{
+    max-width:360px;
+    margin:auto;
+    padding:20px;
+    border-radius:18px;
+
+    background: linear-gradient(
+        135deg,
+        #D5D6EA,
+        #F6F6EB,
+        #D7ECD9,
+        #F5D5CB,
+        #F6ECF5,
+        #F3DDF2
+    );
+
+    box-shadow:
+        inset 0 6px 15px rgba(0,0,0,0.25),
+        0 8px 25px rgba(0,0,0,0.15);
+}
+        /* Background */
+.google-bg {
+    min-height: 90vh;
+    background-color: #f1f3f4;
+}
+
+/* Card */
+.google-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Title */
+.google-title {
+    font-weight: 500;
+    color: #202124;
+}
+
+.google-subtitle {
+    font-size: 14px;
+    color: #5f6368;
+}
+
+/* Form */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-size: 14px;
+    color: #5f6368;
+    margin-bottom: 6px;
+    display: block;
+}
+
+/* Inputs */
+.form-control,
+.form-select {
+    border-radius: 8px !important;
+    border: 1px solid #dadce0 !important;
+    padding: 10px;
+    transition: all 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #1a73e8 !important;
+    box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2) !important;
+}
+
+/* Button */
+.google-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 24px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.google-btn:hover {
+    background-color: #1669c1;
+}
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: none;
+        }
+
+        .table {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .navbar {
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .btn {
+            border-radius: 10px;
+        }
+        .summary-card {
+    border-radius: 15px;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.summary-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+    </style>
+</head>
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert-success">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+<style>
+.alert-success {
+    background: #d1fae5;
+    color: #065f46;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+.custom-navbar {
+    background: linear-gradient(
+        135deg,
+        #520380 0%,
+        #3A025B 20%,
+        #220135 40%,
+        #1A0129 70%,
+        #11001C 100%
+    );
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+
+/* Improve link visibility */
+.custom-navbar .nav-link,
+.custom-navbar .navbar-brand {
+    color: #ffffff !important;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.custom-navbar .nav-link{
+    transition:0.3s;
+}
+
+.nav-link:hover{
+    background-color:#2a4365;   /* light navy blue */
+    color:white !important;
+    border-radius:8px;
+}
+@media (max-width:768px){
+
+.chart-wrapper{
+max-width:100%;
+padding:10px;
+}
+
+.expense-chart-card{
+padding:20px;
+}
+
+}
+
+</style>
+<body style="
+    min-height:100vh;
+    background: linear-gradient(
+        135deg,
+         #E0D6EE  0%,
+        #E0E8F2 20%,
+        #E3EDE4 50%,
+        #FEEDD9 80%,
+        #FEDADA 100%
+    );
+    background-attachment: fixed;
+">
+
+    <!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+  <div class="container">
+
+    <a class="navbar-brand" href="/dashboard/">FinSight</a>
+
+    <!-- Hamburger Button -->
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarMenu">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible Menu -->
+    <div class="collapse navbar-collapse" id="navbarMenu">
+     <ul class="navbar-nav ms-auto">
+
+        {% if user.is_authenticated %}
+
+        <li class="nav-item">
+          <a class="nav-link" href="/dashboard/">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/set-budget/">Set Budget</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'add_expense' %}">Add Expense</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'add_bill' %}">Add Upcoming Bills</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'export_page' %}">All Expenses</a>
+        </li>
+
+        <li class="nav-item">
+    <a class="nav-link" href="{% url 'activity' %}">
+        Transactions
+    </a>
+</li>
+
+     
+        <li class="nav-item">
+<a class="nav-link" href="{% url 'feedback' %}">
+<i class="bi bi-chat-left-text"></i> Feedback
+</a>
+</li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#logoutModal">
+            Logout
+          </a>
+        </li>
+
+        {% else %}
+
+        <li class="nav-item">
+          <a class="nav-link" href="/login/">Login</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/register/">Register</a>
+        </li>
+
+        {% endif %}
+
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+    <div class="container mt-4 px-3">
+        {% block content %}
+        {% endblock %}
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Logout Confirmation Modal -->
+<div class="modal fade" id="logoutModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-3">
+      
+      <div class="modal-header">
+        <h5 class="modal-title">Confirm Logout</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      
+      <div class="modal-body">
+        Are you sure you want to log out?
+      </div>
+      
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            Cancel
+        </button>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">
+                Logout
+            </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+</body>
+
+</html>

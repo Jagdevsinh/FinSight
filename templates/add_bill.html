@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+<body>
+
+{% block content %}
+<div class="wrapper">
+    <div class="bill-card">
+        <div class="header">
+            <h1>Add Bill</h1>
+            <span>Track an upcoming payment</span>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="field">
+                <label>Title</label>
+                {{ form.title }}
+            </div>
+
+            <div class="field">
+                <label>Amount</label>
+                {{ form.amount }}
+            </div>
+
+            <div class="field">
+                <label>Due Date</label>
+                {{ form.due_date }}
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="primary-btn">
+                    Save Bill
+                </button>
+                <a href="{% url 'dashboard' %}" class="ghost-btn">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+
+/* Layout */
+.wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background: #f8fafc;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background Shade 1 */
+.wrapper::before{
+    content:"";
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:#D4B8B1;
+    border-radius:50%;
+    top:10%;
+    left:10%;
+    filter:blur(90px);
+    opacity:0.6;
+}
+
+/* Background Shade 2 */
+.wrapper::after{
+    content:"";
+    position:absolute;
+    width:260px;
+    height:260px;
+    background:#866C69;
+    border-radius:50%;
+    bottom:10%;
+    right:10%;
+    filter:blur(90px);
+    opacity:0.6;
+}
+
+/* Card */
+.bill-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 40px;
+    border-radius: 16px;
+    position: relative;
+    z-index: 10;
+
+    background:linear-gradient(145deg,#DDE1E3,#F4F2EE,#feebe2,#b1cbb5);
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,0.08),
+    inset 0 2px 6px rgba(255,255,255,0.6),
+    inset 0 -3px 8px rgba(0,0,0,0.05);
+}
+
+/* Header */
+.header h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0;
+    color: #0f172a;
+}
+
+.header span {
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* Fields */
+.field {
+    margin-top: 28px;
+}
+
+.field label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #475569;
+    display: block;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(0,0,0,0.08);
+    background: rgba(255,255,255,0.9);
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: #111827;
+    box-shadow: 0 0 0 4px rgba(0,0,0,0.05);
+}
+
+/* Buttons */
+.actions {
+    margin-top: 36px;
+    display: flex;
+    gap: 12px;
+}
+
+.primary-btn {
+    flex: 1;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: #4b6dba;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.ghost-btn {
+    flex: 1;
+    padding: 14px;
+    border-radius: 12px;
+    text-align: center;
+    text-decoration: none;
+    background: transparent;
+    border: 1px solid rgba(0,0,0,0.08);
+    color: #334155;
+    transition: background 0.2s ease;
+}
+
+.ghost-btn:hover {
+    background: rgba(0,0,0,0.04);
+}
+
+</style>
+
+{% endblock %}

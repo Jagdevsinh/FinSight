@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card p-4">
+
+<h4 class="mb-4">System Notifications</h4>
+
+{% if notifications %}
+
+    {% for note in notifications %}
+
+    <div style="
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px;
+    border-bottom:1px solid #eee;
+    ">
+
+        <div>
+            ⚠ {{ note.message }}
+            <br>
+            <small class="text-muted">
+                {{ note.created_at }}
+            </small>
+        </div>
+
+        <a href="{% url 'delete_notification' note.id %}"
+           style="
+           color:red;
+           font-weight:bold;
+           text-decoration:none;
+           font-size:18px;
+           ">
+           ✕
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+<p>No notifications</p>
+
+{% endif %}
+
+</div>
+
+{% endblock %}

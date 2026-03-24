@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-5">
+    <div class="card p-4">
+        <h4 class="mb-4 text-center">Edit Expense</h4>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <!-- Amount -->
+            <div class="mb-3">
+                <label>Amount</label>
+                <input type="number" name="amount" class="form-control"
+                       value="{{ expense.amount }}" required>
+            </div>
+
+            <!-- Category (FIXED) -->
+            <div class="mb-3">
+                <label>Category</label>
+                <select name="category" class="form-select" required>
+                    {% for cat in categories %}
+                        <option value="{{ cat.id }}"
+                            {% if expense.category.id == cat.id %}selected{% endif %}>
+                            {{ cat.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Description -->
+            <div class="mb-3">
+                <label>Description</label>
+                <input type="text" name="description" class="form-control"
+                       value="{{ expense.description }}" required>
+            </div>
+
+            <!-- Date -->
+            <div class="mb-3">
+                <label>Date</label>
+                <input type="date" name="date" class="form-control"
+                       value="{{ expense.date|date:'Y-m-d' }}" required>
+            </div>
+
+            <button class="btn btn-primary w-100">Update Expense</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

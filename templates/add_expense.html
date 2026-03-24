@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div style="
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: #f8fafc;
+    position:relative;
+    overflow:hidden;
+">
+
+    <!-- Shape 1 -->
+    <div style="
+        position:absolute;
+        width:300px;
+        height:300px;
+        background:#D4B8B1;
+        border-radius:50%;
+        top:10%;
+        left:10%;
+        filter:blur(90px);
+        opacity:0.6;
+    "></div>
+
+    <!-- Shape 2 -->
+    <div style="
+        position:absolute;
+        width:260px;
+        height:260px;
+        background:#866C69;
+        border-radius:50%;
+        bottom:10%;
+        right:10%;
+        filter:blur(90px);
+        opacity:0.6;
+    "></div>
+
+    <!-- Shape 3 -->
+    <div style="
+        position:absolute;
+        width:220px;
+        height:220px;
+        background:#E26274;
+        border-radius:50%;
+        top:50%;
+        left:55%;
+        filter:blur(80px);
+        opacity:0.6;
+    "></div>
+
+
+   <div style="
+        background:linear-gradient(145deg,#DDE1E3,#F4F2EE,#feebe2,#b3ceb9);
+        padding:35px;
+        border-radius:16px;
+        width:420px;
+        position:relative;
+        z-index:10;
+
+        box-shadow:
+        0 15px 40px rgba(0,0,0,0.08),
+        inset 0 2px 6px rgba(255,255,255,0.6),
+        inset 0 -3px 8px rgba(0,0,0,0.05);
+    ">
+
+        <div style="text-align:center;margin-bottom:20px;">
+            <h3 style="margin:0;">Add Expense</h3>
+            <p style="color:#64748b;">Track your spending professionally</p>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div style="margin-bottom:15px;">
+            <label>Amount</label>
+            <input type="number" name="amount" class="form-control" min="0" step="1" required>
+        </div>
+
+        <div style="margin-bottom:15px;">
+            <label>Category</label>
+            <select name="category" class="form-control" required>
+                {% for category in categories %}
+                <option value="{{ category.id }}">{{ category.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div style="margin-bottom:15px;">
+            <label>Description</label>
+            <input type="text" name="description" class="form-control">
+        </div>
+
+        <div style="margin-bottom:20px;">
+            <label>Date</label>
+            <input type="date" name="date" class="form-control" required>
+        </div>
+        <div style="margin-bottom:20px;">
+    <label>Upload Receipt</label>
+    <input type="file" name="receipt" class="form-control">
+</div>
+
+        <button type="submit" class="btn btn-primary">
+            Add Expense
+        </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

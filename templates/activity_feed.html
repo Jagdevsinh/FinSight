@@ -1,0 +1,279 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+body {
+    background: #f2f2f2;
+}
+
+/* HEADER */
+.passbook-header {
+    background: linear-gradient(90deg, #d81b60, #7b1fa2);
+    color: white;
+    padding: 12px 15px;
+    font-weight: 600;
+    border-radius: 0 0 10px 10px;
+    margin-bottom: 10px;
+}
+
+/* ROW */
+.txn-row {
+    background: #fff;
+    padding: 14px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* LEFT SIDE */
+.txn-left {
+    display: flex;
+    gap: 10px;
+}
+
+/* ICON */
+.txn-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #f1f1f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+/* TEXT */
+.txn-title {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.txn-sub {
+    font-size: 12px;
+    color: #777;
+}
+
+.txn-date {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* RIGHT SIDE */
+.txn-right {
+    text-align: right;
+}
+
+/* AMOUNT */
+.amount {
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.debit {
+    color: #e53935;
+}
+
+.credit {
+    color: #2e7d32;
+}
+
+/* BALANCE */
+.balance {
+    font-size: 12px;
+    color: #444;
+    margin-top: 4px;
+}
+
+/* PLUS MINUS */
+.circle {
+    display: inline-block;
+    margin-left: 6px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 18px;
+    font-size: 12px;
+    color: white;
+}
+
+.plus {
+    background: #2e7d32;
+}
+
+.minus {
+    background: #e53935;
+}
+
+/* DIVIDER */
+.divider {
+    border-bottom: 1px dashed #ccc;
+    margin-left: 60px;
+}
+/* MONTH FILTER CONTAINER */
+.month-filter {
+    display: flex;
+      justify-content: flex-start; ;
+    margin-bottom: 15px;
+}
+
+/* DROPDOWN STYLE */
+.month-dropdown {
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #7b1fa2, #d81b60);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    appearance: none;   
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    transition: all 0.3s ease;
+}
+
+/* HOVER EFFECT */
+.month-dropdown:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+/* FOCUS EFFECT */
+.month-dropdown:focus {
+    box-shadow: 0 0 0 2px rgba(216, 27, 96, 0.4);
+}
+
+/* OPTION COLOR FIX */
+.month-dropdown option {
+    color: black;
+}
+
+</style>
+
+<form method="GET" style="margin-bottom:15px;">
+    <div class="month-filter">
+    <select name="month" onchange="this.form.submit()" class="month-dropdown">
+
+        <option value="all"
+        {% if selected_month == "all" %}selected{% endif %}>
+        📊 All Transactions
+        </option>
+
+        {% for num, name in months %}
+        <option value="{{ num }}"
+        {% if selected_month == num|stringformat:"s" %}selected{% endif %}>
+            {{ name }}
+        </option>
+        {% endfor %}
+
+    </select>
+</div>
+</form>
+<!-- HEADER -->
+<div class="passbook-header">
+     - Transaction History
+</div>
+
+<div class="container p-0">
+
+   {% for item in logs_with_balance %}
+{% with log=item.log balance=item.balance %}
+
+   <div class="txn-row">
+
+    <!-- LEFT -->
+    <div class="txn-title">
+
+    {% if log.action_type == 'budget_set' %}
+        {{ log.action }}
+
+    {% elif log.action_type == 'expense_add' and log.category_name == "Bills" %}
+        Converted bill to expense
+
+    {% elif log.action_type == 'expense_edit' %}
+     {{ log.action }} expense
+
+{% else %}
+    {{ log.category_name|default:log.get_action_type_display }}
+{% endif %}
+
+</div>
+<div class="txn-sub">
+    {% if log.expense_date %}
+        Expense Date: {{ log.expense_date }}
+    {% endif %}
+
+</div>
+
+<div class="txn-date">
+    Added on: {{ log.created_at|date:"d/m/Y" }}
+</div>
+    <!-- RIGHT -->
+    
+   <div class="txn-right">
+
+{% if log.action_type == 'expense_add' %}
+    <div class="amount debit">
+        ₹ {{ log.amount }}
+        <span class="circle minus">−</span>
+    </div>
+
+{% elif log.action_type == 'expense_delete' %}
+    <div class="amount credit">
+        ₹ {{ log.amount }}
+        <span class="circle plus">+</span>
+    </div>
+
+{% elif log.action_type == 'expense_edit' %}
+
+    {% if log.amount > 0 %}
+        <!-- 🔴 INCREASED EXPENSE -->
+        <div class="amount debit">
+            ₹ {{ log.amount }}
+            <span class="circle minus">−</span>
+        </div>
+
+    {% else %}
+        <!-- 🟢 DECREASED EXPENSE -->
+        <div class="amount credit">
+            ₹ {{ item.abs_amount }}
+            <span class="circle plus">+</span>
+        </div>
+    {% endif %}
+
+{% elif log.action_type == 'budget_set' %}
+    <div class="amount" style="color:#1976d2;">
+        ₹ {{ log.amount }}
+    </div>
+
+{% else %}
+    <div class="amount" style="color:#f9a825;">
+        ₹ {{ log.amount }}
+    </div>
+
+{% endif %}
+
+    
+<form method="POST" action="{% url 'delete_log' log.id %}">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-sm btn-outline-danger">
+        Delete
+    </button>
+</form>
+</div>
+
+</div>
+
+<div class="divider"></div>
+
+{% endwith %}
+{% endfor %}
+
+</div>
+
+{% endblock %}
