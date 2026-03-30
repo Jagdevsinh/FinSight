@@ -2,20 +2,16 @@
 
 {% block content %}
 
-<!-- TOP DASHBOARD HEADER -->
 <div class="card p-3 mb-4 shadow-sm" style="border-radius:15px;">
 
     <div class="d-flex justify-content-between align-items-center flex-wrap">
 
-        <!-- LEFT : DASHBOARD TITLE -->
         <h4 class="fw-bold mb-2 mb-md-0">
             {{ current_month }} Dashboard
         </h4>
     
-        <!-- RIGHT : MONTH + UPCOMING BILLS -->
         <div class="d-flex align-items-center gap-3">
 
-            <!-- Month Selector -->
             <form method="GET" class="d-flex align-items-center gap-2 mb-0">
 
                 <label class="text-muted fw-medium mb-0">
@@ -38,7 +34,6 @@
 
             </form>
 
-            <!-- Upcoming Bills Button -->
             <a href="{% url 'upcoming_bills' %}"
                class="btn btn-sm text-white position-relative"
                style="
@@ -75,7 +70,6 @@
 </div>
 
 
-<!-- WELCOME CARD -->
 <div class="card mb-4 p-4 text-white"
      style="background: linear-gradient(135deg, #667eea, #764ba2); border-radius:20px;">
 
@@ -128,7 +122,6 @@ View Bills →
 
 {% endif %}
 
-<!-- BUDGET USAGE -->
 <div class="card p-4 mb-4">
     <h6>Budget Usage</h6>
 
@@ -161,7 +154,6 @@ View Bills →
 </div>
 
 
-<!-- SUMMARY CARDS -->
 <div class="row mb-4 g-3">
 
     <div class="col-md-4">
@@ -198,12 +190,10 @@ View Bills →
     </div>
 
 </div>
-<!-- Chart Section -->
 <div class="card p-4 mb-4 expense-chart-card">
 
     <div class="row align-items-center">
 
-        <!-- LEFT SIDE : TEXT / DETAILS -->
         <div class="col-md-6">
 
             <h5 class="chart-title text-start mb-3">
@@ -227,7 +217,6 @@ View Bills →
         </div>
 
 
-        <!-- RIGHT SIDE : CHART -->
         <div class="col-md-6 text-center">
 
             <div class="chart-wrapper">
@@ -240,7 +229,6 @@ View Bills →
 
 </div>
 
-<!-- Monthly Trend Chart -->
 <div class="card p-4 mb-4">
     <h5 class="mb-4 text-center">Monthly Expense Trend</h5>
 
@@ -249,10 +237,8 @@ View Bills →
 
 <form method="GET" class="row g-2 mb-4">
 
-    <!-- Keep month selected -->
     <input type="hidden" name="month" value="{{ selected_month }}">
 
-    <!-- Search -->
     <div class="col-md-4">
         <input type="text"
                name="search"
@@ -261,7 +247,6 @@ View Bills →
                >
     </div>
 
-    <!-- Category Filter -->
     <div class="col-md-3">
     <select name="category" class="form-select">
         <option value="">All Categories</option>
@@ -307,13 +292,11 @@ View Bills →
             <td>{{ expense.description }}</td>
 
             <td>
-                <!-- Edit -->
                 <a href="{% url 'edit_expense' expense.id %}" 
                    class="btn btn-warning btn-sm me-2">
                     Edit
                 </a>
 
-                <!-- Delete Button -->
                 <button type="button"
                         class="btn btn-danger btn-sm"
                         data-bs-toggle="modal"
@@ -323,7 +306,6 @@ View Bills →
             </td>
         </tr>
 
-        <!-- Modal INSIDE LOOP -->
         <div class="modal fade" id="deleteModal{{ expense.id }}" tabindex="-1">
           <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
@@ -398,7 +380,6 @@ View Bills →
     height:auto !important;
 }
 </style>
-<!-- Your other scripts -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
@@ -408,7 +389,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const w = bar.getAttribute("data-width");
 
-        bar.style.width = "0%";   // start from 0
+        bar.style.width = "0%";   
 
         setTimeout(() => {
             bar.style.transition = "width 1.5s ease";
@@ -422,25 +403,22 @@ document.addEventListener("DOMContentLoaded", function () {
 <script>
 document.addEventListener("DOMContentLoaded", function() {
 
-    const upcomingBillCount = 3;   // You can pass this from Django
-    const urgentBills = 1;         // Example: bills due in 2 days
+    const upcomingBillCount = 3;   
+    const urgentBills = 1;        
 
     const button = document.getElementById("billsButton");
     const countBadge = document.getElementById("billCount");
 
-    // Show count if exists
     if (upcomingBillCount > 0) {
         countBadge.textContent = upcomingBillCount;
     } else {
         countBadge.style.display = "none";
     }
 
-    // Mark urgent
     if (urgentBills > 0) {
         button.classList.add("urgent");
     }
 
-    // Smooth hover glow
     button.addEventListener("mouseenter", () => {
         button.style.transform = "translateY(-3px)";
         button.style.boxShadow = "0 10px 25px rgba(0,0,0,0.2)";
@@ -493,7 +471,6 @@ document.addEventListener("DOMContentLoaded", function() {
 
     }
 </script>
-<!-- Chart.js CDN -->
 
 <script>
     const categories = JSON.parse('{{ categories|escapejs }}');

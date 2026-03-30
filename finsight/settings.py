@@ -128,36 +128,7 @@ LOGIN_REDIRECT_URL = 'dashboard'
 LOGOUT_REDIRECT_URL = 'login'
 LOGIN_URL = 'login'
 
-# JAZZMIN_SETTINGS = {
-
-#     "site_title": "Expense Admin",
-    
-
-#     "site_header": "Expense Manager Admin",
-#     "site_brand": "Expense Manager",
-
-#     "welcome_sign": "Welcome to Expense Management System",
-
-#     "copyright": "Expense Manager",
-#     "custom_css": "css/admin_custom.css",
-
-#     "show_sidebar": True,
-#     "navigation_expanded": True,
-
-#     "icons": {
-#         "auth.User": "fas fa-user",
-#         "expenses.Expense": "fas fa-money-bill-wave",
-#         "expenses.Budget": "fas fa-wallet",
-#     },
-
-#     "topmenu_links": [
-#         {"name": "Dashboard", "url": "admin:index"},
-#         {"name": "View Website", "url": "/", "new_window": True},
-#     ],
-
-#     "theme": "flatly",   # try: flatly, cosmo, minty, lumen
-# }
-
+#
 BATON = {
     "SITE_HEADER": "FinSight Admin",
     "SITE_TITLE": "FinSight",
@@ -169,7 +140,7 @@ BATON = {
     "MENU": (
         {'type': 'title', 'label': 'Main'},
         {'type': 'app', 'name': 'auth', 'label': 'Authentications and Authorizations'},
-        {'type': 'app', 'name': 'expenses', 'label': 'Expenses'},
+        {'type': 'app', 'name': 'expenses', 'label': 'Finance & Operations'},
     ),
 }
 
